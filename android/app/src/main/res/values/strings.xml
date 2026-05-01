@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Studio Pipeline</string>
+    <string name="title_activity_main">Studio Pipeline</string>
+    <string name="package_name">com.studiopipeline.app</string>
+    <string name="custom_url_scheme">com.studiopipeline.app</string>
+</resources>

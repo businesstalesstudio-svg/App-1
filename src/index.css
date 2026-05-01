@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-bg: #070707;
+  --color-s1: #0f0f0f;
+  --color-s2: #161616;
+  --color-s3: #1e1e1e;
+  --color-b1: #1f1f1f;
+  --color-b2: #2a2a2a;
+  --color-b3: #383838;
+  --color-t1: #e8e8e8;
+  --color-t2: #909090;
+  --color-t3: #505050;
+  --color-gold: #f0a500;
+  --color-gold2: #c88800;
+  --color-vis: #9f7aea;
+  --color-neh: #2ec4a0;
+  --color-ama: #f0a500;
+  --color-red: #e85d5d;
+  --color-green: #4ade80;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-t1 font-sans text-[13px] leading-relaxed;
+  }
+}
+
+@layer components {
+  .badge {
+    @apply text-[10px] px-2 py-0.5 rounded-full font-medium whitespace-nowrap;
+  }
+  .b-plan { background: rgba(80,80,80,0.2); color: var(--color-t3); }
+  .b-prod { background: rgba(159,122,234,0.14); color: var(--color-vis); }
+  .b-post { background: rgba(240,165,0,0.11); color: var(--color-gold); }
+  .b-done { background: rgba(74,222,128,0.11); color: var(--color-green); }
+
+  .stat-v { @apply text-[26px] font-bold leading-none; }
+  .stat-lbl { @apply text-[10px] tracking-widest text-t3 uppercase mb-1; }
+  
+  .prow {
+    @apply bg-s1 border border-b1 rounded-lg p-3 cursor-pointer transition-colors hover:border-b3;
+  }
+  .prow.cur { @apply border-[rgba(240,165,0,0.4)]; }
+
+  .task {
+    @apply flex items-start gap-2 p-2 rounded-lg cursor-pointer transition-colors;
+  }
+  .task:hover { @apply bg-s2; }
+  .task.done .tlbl { @apply text-t3 line-through; }
+
+  .tcheck {
+    @apply w-4 h-4 rounded border-[1.5px] border-b3 flex items-center justify-center transition-all mt-0.5 shrink-0;
+  }
+  .tcheck.done {
+    @apply border-green bg-[rgba(74,222,128,0.12)];
+  }
+  .tcheck.done::after {
+    content: "";
+    @apply block w-1 h-2 border-[1.5px] border-green border-t-0 border-l-0 rotate-45 -translate-y-px;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 3px; }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+.live-dot { animation: pulse 2s infinite; }
+

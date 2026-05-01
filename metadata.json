@@ -1,0 +1,6 @@
+{
+  "name": "Studio Pipeline",
+  "description": "Android pipeline manager for studios, storing data in Downloads.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
